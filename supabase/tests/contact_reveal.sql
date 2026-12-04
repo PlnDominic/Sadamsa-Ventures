@@ -22,3 +22,5 @@ select create_inquiry('f0000000-0000-0000-0000-000000000002','Is this still avai
 select create_inquiry('f0000000-0000-0000-0000-000000000002','Is this still available?','+233240000099',true,'hashC') is not null as stored;
 reset role;
 select channel, status, count(*) from inquiries where listing_id='f0000000-0000-0000-0000-000000000002' group by 1,2 order by 1;
+\echo '--- inquiry without phone now rejected (expect phone_required)'
+set role service_role; select create_inquiry('f0000000-0000-0000-0000-000000000002','Is this still available?',null,true,'hashD'); reset role;

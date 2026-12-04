@@ -22,7 +22,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
     return (await r).count ?? 0;
   };
   const [active, draft, oos] = await Promise.all([count("active"), count("draft"), count(undefined, "out_of_stock")]);
-  const { count: newInq } = await sb.from("inquiries").select("id", { count: "exact", head: true }).eq("dealer_id", dealer.id).eq("status", "new");
+  const { count: newInq } = await sb.from("inquiries").select("id", { count: "exact", head: true }).eq("dealer_id", dealer.id).in("status", ["new", "sent_to_dealer"]);
   const days = sub?.end_at ? Math.ceil((new Date(sub.end_at).getTime() - Date.now()) / 86400000) : null;
   const canList = sub && ["trial", "active", "grace"].includes(sub.status);
 
@@ -40,11 +40,11 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         <div className="stat"><b>{active}</b><span>Active listings</span></div>
         <div className="stat"><b>{draft}</b><span>Drafts</span></div>
         <div className="stat"><b>{oos}</b><span>Out of stock</span></div>
-        <div className="stat"><b>{newInq ?? 0}</b><span>New enquiries</span></div>
+        <a className="stat" href="/dealer/inquiries"><b>{newInq ?? 0}</b><span>Enquiries needing a reply</span></a>
         <div className="stat"><b>{sub ? BILLING[sub.status] : "No plan"}</b><span>{sub?.end_at ? `Renews ${new Date(sub.end_at).toLocaleDateString("en-GH")}` : "Subscription"}</span></div>
         <div className="stat"><b>{sub ? formatGHS(sub.price_snapshot) : "—"}</b><span>Current price</span></div>
       </div>
-      <div className="quick"><a className="btn flat" href="/dealer/listings/new">Add listing</a><a className="btn flat secondary" href="/dealer/listings">Update stock</a></div>
+      <div className="quick"><a className="btn flat" href="/dealer/listings/new">Add listing</a><a className="btn flat secondary" href="/dealer/listings">Update stock</a><a className="btn flat secondary" href="/dealer/inquiries">View enquiries</a></div>
       <p className="hint">Tip: add clear photos and part numbers to help buyers find your parts.</p>
     </div>
   );

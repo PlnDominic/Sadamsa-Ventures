@@ -37,6 +37,12 @@ directions, save/share/report, Product JSON-LD. Dealer numbers are never in page
 `reveal_dealer_contact()` which is **service-role only** and rate-limited by salted IP hash (set `SUPABASE_SERVICE_ROLE_KEY`
 and `CONTACT_HASH_SALT` on the server; never expose them to the browser). Each reveal/enquiry is logged to `inquiries`.
 
+## Dealer enquiries inbox (built)
+`/dealer/inquiries`: tabs (Needs reply / Calls & WhatsApp / Responded / Closed) with counts, nav badge and dashboard tile,
+listing title + price, buyer message, buyer phone only when consent was given, one-tap Call / WhatsApp buyer,
+status actions (responded / fulfilled / closed), pagination. Form enquiries require a phone number and consent
+(no in-app chat in v1). A DB trigger lets dealers change only an inquiry's status.
+
 ## Not built yet
-Admin console (verification, plans, moderation), Hubtel billing + webhooks,
+Dealer notifications for new enquiries (push/SMS/email), admin console (verification, plans, moderation), Hubtel billing + webhooks,
 shop profile editing + verification document upload, request-a-part, favorites/garage, dealer staff, CSV import.

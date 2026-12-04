@@ -32,3 +32,20 @@ set role anon;
 \echo '--- 7 anonymous buyer: Corolla 2011 finds the pads w/ image (expect 1 row), Corolla 2015 none'
 select title, price_ghs, primary_image is not null as has_image from search_listings(p_model_id => (select id from vehicle_models where slug='corolla'), p_year => 2011);
 select count(*) as corolla_2015 from search_listings(p_model_id => (select id from vehicle_models where slug='corolla'), p_year => 2015);
+
+-- Inquiry inbox guard
+\echo '--- inquiries: dealer can set status, cannot edit message/phone, cannot set arbitrary status'
+set role service_role;
+select create_inquiry('f0000000-0000-0000-0000-000000000002','Is this available in Kumasi?','+233240000077',true,'hashZ');
+reset role;
+begin; set local role authenticated; set local request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000f1';
+select count(*) as dealer_sees_inquiries from inquiries;
+update inquiries set status='dealer_responded' where message like 'Is this available in Kumasi%';
+savepoint a; update inquiries set message='tampered' where message like 'Is this available in Kumasi%'; rollback to a;
+savepoint b; update inquiries set buyer_phone='+233000000000' where message like 'Is this available in Kumasi%'; rollback to b;
+savepoint c; update inquiries set status='new' where message like 'Is this available in Kumasi%'; rollback to c;
+select status from inquiries where message like 'Is this available in Kumasi%';
+commit;
+\echo '--- other dealer cannot see them (expect 0)'
+begin; set local role authenticated; set local request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000b2';
+select count(*) from inquiries where message like 'Is this available in Kumasi%'; rollback;

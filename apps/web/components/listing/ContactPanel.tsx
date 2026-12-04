@@ -55,10 +55,10 @@ export function ContactPanel({ listingId, title, vehicle, directionsUrl, inStock
       {form.open && (form.sent ? <p className="notice">Enquiry sent. The dealer will reply to you directly.</p> : (
         <form onSubmit={send} className="enq">
           <textarea className="control area" required minLength={5} maxLength={1000} placeholder="e.g. Is this available? Can you deliver to Kumasi?" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
-          <input className="control" inputMode="tel" placeholder="Your phone (optional)" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
-          {form.phone && <label className="check"><input type="checkbox" checked={form.consent} onChange={(e) => setForm({ ...form, consent: e.target.checked })} /> I agree to let this dealer contact me on this number about this enquiry.</label>}
+          <input className="control" inputMode="tel" required placeholder="Your phone number, so the dealer can reply" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+          <label className="check"><input type="checkbox" checked={form.consent} onChange={(e) => setForm({ ...form, consent: e.target.checked })} /> I agree to let this dealer contact me on this number about this enquiry.</label>
           {form.err && <p className="err" role="alert">{form.err}</p>}
-          <button className="btn flat" disabled={form.busy || (!!form.phone && !form.consent)}>{form.busy ? "Sending…" : "Send enquiry"}</button>
+          <button className="btn flat" disabled={form.busy || !form.phone || !form.consent}>{form.busy ? "Sending…" : "Send enquiry"}</button>
         </form>
       ))}
 

@@ -18,6 +18,7 @@ export function errorResponse(message: string) {
     rate_limited: [429, "Too many requests. Please try again in a while."],
     listing_unavailable: [404, "This listing is no longer available."],
     invalid_message: [400, "Please write a short message (5–1000 characters)."],
+    phone_required: [400, "Please add your phone number so the dealer can reply."],
     consent_required: [400, "Please tick the box to let the dealer contact you."],
   };
   const hit = Object.entries(map).find(([k]) => message.includes(k));

@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { requireDealer } from "@/lib/dealer";
+import { ActionButton } from "@/components/dealer/ActionButton";
 import { CONDITIONS, STOCK, formatGHS, type Condition, type Stock } from "@parts/shared";
 
 export const metadata = { title: "My listings" };
@@ -32,9 +33,10 @@ export default async function Listings({ searchParams }: { searchParams: Promise
               <form action={update} className="inline"><input type="hidden" name="id" value={r.id} />
                 <select className="control mini-sel" name="stock_status" defaultValue={r.stock_status} aria-label="Stock">{Object.entries(STOCK).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
                 <button className="btn flat secondary sm">Update stock</button></form>
-              <form action={update} className="inline"><input type="hidden" name="id" value={r.id} />
-                {r.status === "active" ? <button name="status" value="paused" className="btn flat secondary sm">Pause</button> : <button name="status" value="active" className="btn flat sm">Publish</button>}
-                <button name="status" value="sold" className="btn flat secondary sm">Sold</button><button name="status" value="archived" className="btn flat secondary sm">Archive</button></form>
+              <div className="inline">
+                {r.status === "active" ? <ActionButton action={update} fields={{ id: r.id, status: "paused" }} label="Pause" /> : <ActionButton action={update} fields={{ id: r.id, status: "active" }} label="Publish" className="btn flat sm" />}
+                <ActionButton action={update} fields={{ id: r.id, status: "sold" }} label="Sold" /><ActionButton action={update} fields={{ id: r.id, status: "archived" }} label="Archive" />
+              </div>
             </div>
           ))}
         </div>
