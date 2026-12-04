@@ -28,7 +28,7 @@ export function Rotor({ size = 280 }: { size?: number }) {
       <circle cx="100" cy="100" r="30" fill="#c9cbd0" stroke="#6b6e74" />
       {holes.map(([x, y], i) => <circle key={i} cx={x} cy={y} r="6" fill="#2b2d31" />)}
       <circle cx="100" cy="100" r="9" fill="#3a3c41" />
-      <path d="M150 38a74 74 0 0118 62" fill="none" stroke="#ffe81a" strokeWidth="12" strokeLinecap="round" />
+      <path d="M150 38a74 74 0 0118 62" fill="none" stroke="#ffffff" strokeWidth="12" strokeLinecap="round" />
     </svg>
   );
 }

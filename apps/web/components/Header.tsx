@@ -1,6 +1,6 @@
 import { SITE, FALLBACK_CATEGORIES } from "@/lib/site";
 import type { Category } from "@/lib/catalog";
-import { Chevron, Heart, Mail, Menu, Phone, Search, Shield, User, Wheel } from "./icons";
+import { Chevron, Heart, Menu, Search, User, Wheel } from "./icons";
 
 export function Header({ categories }: { categories: Category[] }) {
   const cats = categories.length ? categories : FALLBACK_CATEGORIES.map((name, i) => ({ id: i + 1, name, slug: "" }));
@@ -9,13 +9,8 @@ export function Header({ categories }: { categories: Category[] }) {
       <div className="container top">
         <a href="/" className="logo" aria-label={SITE.name}>
           <Wheel width={44} height={44} strokeWidth={2.2} />
-          <span><small>ONLINE PARTS MARKETPLACE</small><b>SADAMSA<i>PARTS</i></b></span>
+          <span><b>SADAMSA<i>PARTS</i></b></span>
         </a>
-        <div className="info-boxes">
-          <div className="info"><span className="ibox"><Shield /></span><span><small>Dealers:</small><b>Verified badges</b></span></div>
-          <div className="info"><span className="ibox"><Phone /></span><span><small>Call us:</small><b>{SITE.phone}</b></span></div>
-          <div className="info"><span className="ibox"><Mail /></span><span><small>Email us:</small><b>{SITE.email}</b></span></div>
-        </div>
         <div className="locale"><span>English</span><span>GH₵ GHS</span></div>
       </div>
 
@@ -26,7 +21,7 @@ export function Header({ categories }: { categories: Category[] }) {
             {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
           <input name="q" placeholder="Search part name or OEM number" aria-label="Search" />
-          <button type="submit"><Search width={16} height={16} /> Search</button>
+          <button type="submit"><Search width={16} height={16} /><span>Search</span></button>
         </form>
         <div className="actions">
           <a href="/favorites" className="iconbtn" aria-label="Favorites"><Heart /></a>

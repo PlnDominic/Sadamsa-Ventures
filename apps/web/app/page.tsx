@@ -85,6 +85,7 @@ export default async function Home() {
       </aside>
 
       <div className="main">
+        <nav className="mobile-cats" aria-label="Categories">{(categories.length ? categories : []).map((c) => <a key={c.id} className="chip" href={`/search?category=${c.id}`}>{c.name}</a>)}</nav>
         <section className="hero2" aria-label="Featured">
           <div>
             <small>Fitment first</small>

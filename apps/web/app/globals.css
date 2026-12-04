@@ -4,7 +4,7 @@
   --bg: #ffffff; --bg-secondary: #f5f5f7; --surface: #ffffff;
   --label: #1d1d1f; --label-secondary: #6e6e73; --label-tertiary: #86868b;
   --separator: rgba(60,60,67,.18);
-  --tint: #ffe81a; --tint-hover: #fff04d; --on-tint: #1d1d1f; --green: #1d8348; --orange: #b25e00; --red: #d70015;
+  --tint: #000000; --tint-hover: #2a2a2a; --on-tint: #ffffff; --page: #f3f3f5; --card: #ffffff; --nav-tab: #2c2c2e; --green: #1d8348; --orange: #b25e00; --red: #d70015;
   --ink: #222222; --ink-text: #ffffff; --thumb: #f6f6f6; --radius-s: 10px; --radius-m: 14px; --radius-l: 22px;
   --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06);
   --font: Roboto, "Helvetica Neue", Helvetica, Arial, -apple-system, "Segoe UI", sans-serif;
@@ -13,7 +13,7 @@
   :root {
     --bg: #0b0b0c; --bg-secondary: #1c1c1e; --surface: #161618;
     --label: #f5f5f7; --label-secondary: #a1a1a6; --label-tertiary: #86868b;
-    --separator: rgba(84,84,88,.55); --tint: #ffe81a; --tint-hover: #fff04d; --on-tint: #1d1d1f;
+    --separator: rgba(84,84,88,.55); --tint: #ffffff; --tint-hover: #e2e2e2; --on-tint: #000000; --page: #000000; --card: #1c1c1e; --nav-tab: #2c2c2e;
     --green: #30d158; --orange: #ff9f0a; --red: #ff453a; --shadow: none;
     --ink: #2c2c2e; --ink-text: #f5f5f7; --thumb: #232326;
   }
@@ -37,7 +37,7 @@ h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -.03em; line-height: 1
 .control, select.control, input.control { width: 100%; min-height: 48px; padding: 0 16px; border: 1px solid var(--separator); border-radius: var(--radius-m);
   background: var(--surface); color: var(--label); font: inherit; letter-spacing: inherit; appearance: none; -webkit-appearance: none; }
 select.control { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2386868b' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 40px; }
-.control:focus-visible, .btn:focus-visible, .chip:focus-visible, .card:focus-visible { outline: 2px solid var(--label); outline-offset: 2px; box-shadow: 0 0 0 5px var(--tint); }
+.control:focus-visible, .btn:focus-visible, .chip:focus-visible, .card:focus-visible { outline: 2px solid var(--label); outline-offset: 2px; box-shadow: 0 0 0 5px color-mix(in srgb, var(--label) 22%, transparent); }
 .search-row { display: flex; gap: 12px; margin-top: 12px; }
 .btn { min-height: 48px; padding: 0 28px; border: 0; border-radius: 980px; background: var(--tint); color: var(--on-tint); font: inherit; font-weight: 600; cursor: pointer; transition: background .2s, transform .1s; white-space: nowrap; }
 .btn:hover { background: var(--tint-hover); } .btn:active { transform: scale(.98); }
