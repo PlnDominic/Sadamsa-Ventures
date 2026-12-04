@@ -52,11 +52,6 @@ function ProductGrid({ rows, showcase }: { rows: Row[]; showcase?: Showcase[] })
   );
 }
 
-const BLOCKS = [
-  { title: "Body Parts", q: ["Headlamp", "Bumper", "Door", "Side mirror"], cat: "body-exterior" },
-  { title: "Repair Parts", q: ["Alternator", "Radiator", "Fuel pump", "Shock absorber"], cat: "mechanical-engine" },
-  { title: "Wheels", q: ["Rim", "Tyre", "Wheel cover", "Lug nut"], cat: "wheels-tyres" },
-];
 
 export default async function Home() {
   const [categories, newest, updated] = await Promise.all([getCategories(), fetchListings("newest"), fetchListings("recently_updated")]);
@@ -110,19 +105,6 @@ export default async function Home() {
           <div className="feat"><Shield /><span><b>Verified dealers</b><small>Clear badge meanings</small></span></div>
           <div className="feat"><Headset /><span><b>Call or WhatsApp</b><small>Contact dealers directly</small></span></div>
           <div className="feat"><Mobile /><span><b>Shop with our App</b><small>Mobile app coming soon</small></span></div>
-        </section>
-
-        <section className="catblocks" aria-label="Featured categories">
-          {BLOCKS.map((b) => (
-            <div className="catblock" key={b.title}>
-              <div className="pic"><Wheel width={72} height={72} strokeWidth={1} /></div>
-              <div>
-                <h3>{b.title}</h3>
-                <ul>{b.q.map((x) => <li key={x}><a href={`/search?q=${encodeURIComponent(x)}`}>{x}</a></li>)}</ul>
-                <a className="va" href="/search">View All</a>
-              </div>
-            </div>
-          ))}
         </section>
 
         <section aria-labelledby="trend">

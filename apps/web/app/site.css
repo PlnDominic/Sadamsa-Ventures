@@ -1,5 +1,5 @@
 /* Header + home layout (reference-style marketplace layout). All colours come from tokens so dark mode works. */
-.container { max-width: 1200px; margin: 0 auto; padding: 0 22px; }
+.container { max-width: none; margin: 0 auto; padding: 0 28px; }
 .site-header { background: var(--bg); }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding-top: 14px; padding-bottom: 14px; }
 .logo { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
@@ -283,7 +283,7 @@ a.stat { display: block; } a.stat:hover { box-shadow: var(--shadow); }
 @media (max-width: 760px) { .hero-banner a { border-radius: 24px; } }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 /* promo row: two cards at ~395 × 155 with a 20px gap; stacked on phones */
-.banners { grid-template-columns: repeat(2, minmax(0, 395px)); gap: 20px; justify-content: start; }
-.banners .banner, .banners .banner-img { height: 155px; min-height: 0; }
+.banners { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.banners .banner, .banners .banner-img { height: auto; aspect-ratio: 395 / 155; min-height: 0; }
 .banner-img { display: block; border-radius: 4px; overflow: hidden; background: #050807; } .banner-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; } .banner-img:hover img { transform: scale(1.02); }
 @media (max-width: 760px) { .banners { grid-template-columns: 1fr; } .banners .banner { height: auto; min-height: 155px; } .banners .banner-img { height: auto; min-height: 0; } .banner-img { border-radius: 24px; } .banner-img img { height: auto; } }
