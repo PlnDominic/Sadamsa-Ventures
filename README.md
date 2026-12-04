@@ -48,7 +48,7 @@ status actions (responded / fulfilled / closed), pagination. Form enquiries requ
 - A buyer reveals a dealer's number from an offer through `POST /api/offers/:id/reveal` (service-role `reveal_offer_contact`, rate limited, buyer must own the request).
 - Account deletion calls `delete_account_data` then removes the auth user; dealer owners are told to contact support first.
 - Migration 8 closes a leak: dealer phone columns are no longer readable through the REST API. Owners read them via `dealer_private_contact()`; buyers only get them through the reveal routes. `requireDealer` now scopes to the signed-in user's own shop.
-- Signal orange (`--pop`) is the third colour, used for counts, request actions and offers. Tests: `supabase/tests/requests.sql`, `phone_privacy.sql`.
+- Aurora green (`--pop`, #19E68C) is the third colour, used for counts, request actions and offers. Tests: `supabase/tests/requests.sql`, `phone_privacy.sql`.
 
 ## Admin console (built)
 `/admin` (staff only; non-staff get a 404): overview counts, dealer review (`/admin/dealers`, verify / needs info / reject / suspend with a mandatory reason), manual subscription grants, report moderation (remove listing, suspend dealer, dismiss), plans, settings (trial, publish-while-pending, listing expiry, reveal limits), team roles, audit log.

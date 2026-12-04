@@ -217,7 +217,7 @@ a.stat { display: block; } a.stat:hover { outline: 2px solid var(--tint); }
 
 .dealer-cta .btn { margin-top: 14px; }
 
-/* ───────── Signal orange: the "pop" colour. Used sparingly for things that want attention. ───────── */
+/* ───────── Aurora green: the "pop" colour. Used sparingly for things that want attention. ───────── */
 .count { background: var(--pop); color: var(--on-pop); }
 .tabs .tab.on .count, .tab.on .count { background: var(--pop); color: var(--on-pop); }
 .checkout .ibox { background: var(--pop); color: var(--on-pop); }
@@ -249,7 +249,7 @@ a.stat { display: block; } a.stat:hover { box-shadow: var(--shadow); }
 .kv { display: grid; grid-template-columns: 160px 1fr; gap: 6px 14px; font-size: 14px; margin: 12px 0; } .kv dt { color: var(--label-secondary); } .kv dd { margin: 0; }
 @media (max-width: 760px) { .kv { grid-template-columns: 1fr; } .tbl th:nth-child(n+4), .tbl td:nth-child(n+4) { display: none; } }
 
-/* ───────── Homepage: more signal orange ───────── */
+/* ───────── Homepage: more aurora green ───────── */
 .hero2 small { color: var(--pop); font-weight: 600; }
 .hero2 .btn.flat { background: var(--pop); color: var(--on-pop); } .hero2 .btn.flat:hover { background: color-mix(in srgb, var(--pop) 88%, #fff); }
 .navlinks a[href="/request"] { color: var(--pop); opacity: 1; font-weight: 600; }
