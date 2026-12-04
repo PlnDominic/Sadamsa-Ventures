@@ -37,7 +37,7 @@ export function Header({ categories }: { categories: Category[] }) {
           <a href="/search" className="shopcats"><Menu width={20} height={20} /> Shop Categories</a>
           <div className="navlinks">
             <b>Exact fitment first -</b>
-            <a href="/">Home</a><a href="/search">Makes</a><a href="/search?sort=newest">Newest</a><a href="/request">Request a part</a><a href="/dealers">For dealers</a><a href="/help">Help</a>
+            <a href="/">Home</a><a href="/search">Makes</a><a href="/search?sort=newest">Newest</a><a href="/request">Request a part</a><a href="/shops">Dealers</a><a href="/dealers">For dealers</a><a href="/help">Help</a>
           </div>
         </div>
       </nav>

@@ -118,7 +118,7 @@ export default async function Home() {
 
         <section className="banners" aria-label="Promotions">
           <a className="banner-img" href="/request" aria-label="Can't find your part? Request a part and compare dealer offers"><img src="/parts/request-banner.webp" alt="Sadamsa Parts: can't find your part? Request it. Compare dealer offers." width={2000} height={784} loading="lazy" /></a>
-          <a className="banner-img" href="/dealers" aria-label="Find your parts dealer: browse dealers in Accra and Kumasi"><img src="/parts/dealer-banner.webp" alt="Sadamsa Parts: find your parts dealer. Explore shops in Accra and Kumasi." width={2000} height={786} loading="lazy" /></a>
+          <a className="banner-img" href="/shops" aria-label="Find your parts dealer: browse dealers in Accra and Kumasi"><img src="/parts/dealer-banner.webp" alt="Sadamsa Parts: find your parts dealer. Explore shops in Accra and Kumasi." width={2000} height={786} loading="lazy" /></a>
         </section>
 
         <section aria-labelledby="special">

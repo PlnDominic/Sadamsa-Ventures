@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { Menu } from "./icons";
 
 type Cat = { id: number; name: string; slug: string };
-const LINKS: [string, string, boolean?][] = [["/", "Home"], ["/search", "Browse parts"], ["/favorites", "Saved"], ["/request", "Request a part", true], ["/account", "Account"], ["/dealers", "For dealers"], ["/help", "Help"]];
+const LINKS: [string, string, boolean?][] = [["/", "Home"], ["/search", "Browse parts"], ["/favorites", "Saved"], ["/request", "Request a part", true], ["/account", "Account"], ["/shops", "Dealers"], ["/dealers", "For dealers"], ["/help", "Help"]];
 
 /** Hamburger + slide-over menu for phones. Replaces the old floating bottom tab bar. */
 export function MobileMenu({ categories }: { categories: Cat[] }) {
