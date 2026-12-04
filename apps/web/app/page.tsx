@@ -4,7 +4,7 @@ import { getCategories } from "@/lib/catalog";
 import { getSupabase } from "@/lib/supabase";
 import { imageUrl } from "@/lib/images";
 import { SideCategories } from "@/components/Header";
-import { Chevron, ChevronLeft, Headset, Mobile, Rotor, Shield, Tools, Truck, Wheel } from "@/components/icons";
+import { Chevron, ChevronLeft, Rotor, Tools, Wheel } from "@/components/icons";
 
 export const revalidate = 300;
 
@@ -100,12 +100,6 @@ export default async function Home() {
           <a href="/search" aria-label="Shop now: find parts by make, model and year"><img src="/parts/hero-banner.webp" alt="Sadamsa Parts: the right parts for your exact drive. A brake disc, alternator, shock absorber and spark plug." width={2000} height={786} fetchPriority="high" /></a>
         </section>
 
-        <section className="features" aria-label="Why Sadamsa Parts">
-          <div className="feat"><Truck /><span><b>Exact fitment search</b><small>Make · model · year</small></span></div>
-          <div className="feat"><Shield /><span><b>Verified dealers</b><small>Clear badge meanings</small></span></div>
-          <div className="feat"><Headset /><span><b>Call or WhatsApp</b><small>Contact dealers directly</small></span></div>
-          <div className="feat"><Mobile /><span><b>Shop with our App</b><small>Mobile app coming soon</small></span></div>
-        </section>
 
         <section aria-labelledby="trend">
           <div className="sec-head">
