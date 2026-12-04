@@ -1,37 +1,140 @@
-import { VehicleSearch } from "@/components/VehicleSearch";
-import { getCategories, getModels } from "@/lib/catalog";
+import { formatGHS } from "@parts/shared";
+import { getCategories } from "@/lib/catalog";
+import { getSupabase } from "@/lib/supabase";
+import { SideCategories } from "@/components/Header";
+import { Chevron, ChevronLeft, Headset, Mobile, Rotor, Shield, Tools, Truck, Wheel } from "@/components/icons";
 
 export const revalidate = 300;
 
-export default async function Home() {
-  const [models, categories] = await Promise.all([getModels(), getCategories()]);
-  const popular = models.filter((m) => m.launch_priority === 1).slice(0, 12);
+type Row = { listing_id: string; title: string; price_type: string; price_ghs: number | null; stock_status: string; dealer_name: string; locality: string | null };
+
+async function fetchListings(sort: string): Promise<Row[]> {
+  const sb = getSupabase();
+  if (!sb) return [];
+  const { data } = await sb.rpc("search_listings", { p_sort: sort, p_limit: 8 });
+  return (data ?? []) as Row[];
+}
+
+function ProductGrid({ rows }: { rows: Row[] }) {
+  // Real listings when present; otherwise neutral placeholders (never fake products or prices).
+  const items: (Row | null)[] = rows.length ? rows.slice(0, 4) : [null, null, null, null];
   return (
-    <div className="wrap">
-      <section className="hero">
-        <h1>The right part.<br />First time.</h1>
-        <p>Search by your exact vehicle. Compare local dealers. Call or WhatsApp in one tap.</p>
-        <VehicleSearch models={models} />
-        {!models.length && <p className="notice">Catalogue not connected yet — add your Supabase keys to <code>apps/web/.env.local</code>.</p>}
-      </section>
+    <div className="pgrid">
+      {items.map((r, i) => r ? (
+        <a key={r.listing_id} href={`/listing/${r.listing_id}`} className="prod">
+          <div className="img"><Wheel className="ph" width={64} height={64} strokeWidth={1} />{r.stock_status === "out_of_stock" && <span className="oos">Out Of<br />Stock</span>}</div>
+          <div className="t">{r.title}</div>
+          <div className="p">{r.price_type === "quote_required" ? "Request quote" : formatGHS(r.price_ghs)}</div>
+          <div className="m">{r.dealer_name}{r.locality ? ` · ${r.locality}` : ""}</div>
+        </a>
+      ) : (
+        <div key={i} className="prod skel" aria-hidden="true">
+          <div className="img"><Wheel className="ph" width={64} height={64} strokeWidth={1} /></div>
+          <div className="t">Dealer listings appear here</div><div className="p">GH₵ —</div>
+        </div>
+      ))}
+    </div>
+  );
+}
 
-      {popular.length > 0 && (
-        <section className="block">
-          <h2>Popular vehicles</h2>
-          <div className="chips">
-            {popular.map((m) => <a key={m.id} className="chip" href={`/search?model=${m.id}`}>{m.vehicle_makes?.canonical_name} {m.canonical_name}</a>)}
-          </div>
-        </section>
-      )}
+const BLOCKS = [
+  { title: "Body Parts", q: ["Headlamp", "Bumper", "Door", "Side mirror"], cat: "body-exterior" },
+  { title: "Repair Parts", q: ["Alternator", "Radiator", "Fuel pump", "Shock absorber"], cat: "mechanical-engine" },
+  { title: "Wheels", q: ["Rim", "Tyre", "Wheel cover", "Lug nut"], cat: "wheels-tyres" },
+];
 
-      {categories.length > 0 && (
-        <section className="block">
-          <h2>Shop by category</h2>
-          <div className="grid-cat">
-            {categories.map((c) => <a key={c.id} className="tile" href={`/search?category=${c.id}`}><b>{c.name}</b><small>Browse</small></a>)}
+export default async function Home() {
+  const [categories, newest, updated] = await Promise.all([getCategories(), fetchListings("newest"), fetchListings("recently_updated")]);
+  const popular = ["Toyota Corolla", "Toyota Camry", "Honda Civic", "Hyundai Elantra"];
+  return (
+    <div className="container shell">
+      <aside className="sidebar">
+        <SideCategories categories={categories} />
+
+        <div className="deal">
+          <div className="l1">Can&apos;t find the part?</div><div className="l2">REQUEST IT</div>
+          <hr /><em>Dealers reply with price &amp; availability</em>
+          <div className="steps"><div><b>1</b><small>request</small></div><div><b>2</b><small>offers</small></div><div><b>3</b><small>compare</small></div><div><b>4</b><small>contact</small></div></div>
+          <a className="link-u" href="/request">Request a part</a>
+        </div>
+
+        <div className="widget">
+          <div className="widget-title">Latest</div>
+          {(newest.length ? newest.slice(0, 3) : [null, null, null]).map((r, i) => (
+            <a key={i} href={r ? `/listing/${r.listing_id}` : "/search"} className="mini">
+              <span className="t"><Wheel width={26} height={26} strokeWidth={1.2} /></span>
+              <span><small>{r ? r.dealer_name : "New listings"}</small><b>{r ? (r.price_type === "quote_required" ? "Request quote" : formatGHS(r.price_ghs)) : "Coming soon"}</b></span>
+            </a>
+          ))}
+        </div>
+
+        <div className="widget">
+          <div className="widget-title">Are you a dealer?</div>
+          <div className="dealer-cta"><b>List your parts, reach more buyers</b>Create a shop profile, add inventory with exact fitment, and receive calls and WhatsApp enquiries.<br /><a className="btn flat sm" href="/dealers">Become a dealer</a></div>
+        </div>
+
+        <div className="widget">
+          <div className="widget-title">Popular vehicles</div>
+          {popular.map((v) => (
+            <a key={v} href={`/search?q=${encodeURIComponent(v.split(" ")[1])}`} className="mini">
+              <span className="t"><Tools width={24} height={24} strokeWidth={1.2} /></span><span><small>Search parts for</small><b>{v}</b></span>
+            </a>
+          ))}
+        </div>
+      </aside>
+
+      <div className="main">
+        <section className="hero2" aria-label="Featured">
+          <div>
+            <small>Fitment first</small>
+            <h1>Parts for your exact<br />make, model &amp; year</h1>
+            <a href="/search" className="btn flat">Shop Now</a>
           </div>
+          <div className="art"><Rotor size={270} /></div>
         </section>
-      )}
+
+        <section className="features" aria-label="Why Sadamsa Parts">
+          <div className="feat"><Truck /><span><b>Exact fitment search</b><small>Make · model · year</small></span></div>
+          <div className="feat"><Shield /><span><b>Verified dealers</b><small>Clear badge meanings</small></span></div>
+          <div className="feat"><Headset /><span><b>Call or WhatsApp</b><small>Contact dealers directly</small></span></div>
+          <div className="feat"><Mobile /><span><b>Shop with our App</b><small>Mobile app coming soon</small></span></div>
+        </section>
+
+        <section className="catblocks" aria-label="Featured categories">
+          {BLOCKS.map((b) => (
+            <div className="catblock" key={b.title}>
+              <div className="pic"><Wheel width={72} height={72} strokeWidth={1} /></div>
+              <div>
+                <h3>{b.title}</h3>
+                <ul>{b.q.map((x) => <li key={x}><a href={`/search?q=${encodeURIComponent(x)}`}>{x}</a></li>)}</ul>
+                <a className="va" href="/search">View All</a>
+              </div>
+            </div>
+          ))}
+        </section>
+
+        <section aria-labelledby="trend">
+          <div className="sec-head">
+            <h2 id="trend">Trending Products</h2>
+            <a className="tab on" href="/search?sort=newest">New Products</a><a className="tab" href="/search?sort=recently_updated">Recently Updated</a>
+            <a className="arrow" href="/search" aria-label="Previous"><ChevronLeft width={16} height={16} /></a><a className="arrow" href="/search" aria-label="Next"><Chevron width={16} height={16} /></a>
+          </div>
+          <ProductGrid rows={newest} />
+        </section>
+
+        <section className="banners" aria-label="Promotions">
+          <div className="banner"><h3>Request a Part</h3><p>Tell dealers what you need and compare their offers.</p><a className="btn flat sm" href="/request">Request Now</a><div className="art"><Rotor size={190} /></div></div>
+          <div className="banner"><h3>Dealer Directory</h3><p>Find verified parts shops near you in Accra and Kumasi.</p><a className="btn flat sm dark" href="/dealers">Shop Now</a><div className="art"><Wheel width={170} height={170} strokeWidth={0.8} /></div></div>
+        </section>
+
+        <section aria-labelledby="special">
+          <div className="sec-head">
+            <h2 id="special">Recently Updated</h2>
+            <a className="arrow" href="/search" aria-label="Previous"><ChevronLeft width={16} height={16} /></a><a className="arrow" href="/search" aria-label="Next"><Chevron width={16} height={16} /></a>
+          </div>
+          <ProductGrid rows={updated} />
+        </section>
+      </div>
     </div>
   );
 }

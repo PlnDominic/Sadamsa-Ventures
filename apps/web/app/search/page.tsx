@@ -28,7 +28,7 @@ export default async function Search({ searchParams }: { searchParams: Promise<S
   const link = (patch: Partial<Sp>) => "/search?" + new URLSearchParams(Object.entries({ ...sp, ...patch }).filter(([, v]) => v) as [string, string][]);
 
   return (
-    <div className="wrap">
+    <div className="wrap" style={{ maxWidth: 1200 }}>
       <div className="results-head">
         <h1>{heading}</h1>
         <p>{rows.length ? `${rows[0].total_count} ${rows[0].total_count === 1 ? "listing" : "listings"} · exact fitment first` : "Refine your search below."}</p>
