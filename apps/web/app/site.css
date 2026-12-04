@@ -278,3 +278,4 @@ a.stat { display: block; } a.stat:hover { box-shadow: var(--shadow); }
 @media (prefers-color-scheme: dark) { .prod.showcase .img { background: #f4f4f4; } }
 .prod.showcase .img { aspect-ratio: 1 / 1; position: relative; overflow: hidden; } .prod.showcase .img img { position: absolute; inset: 0; }
 .prod.showcase .img img[src*="spark"] { object-fit: contain; padding: 6% 28%; background: #fff; }
+.prod.showcase .img img[src*="headlight"] { object-position: 50% 30%; } .prod.showcase .img img[src*="oil-filter"] { object-position: 40% 50%; }
