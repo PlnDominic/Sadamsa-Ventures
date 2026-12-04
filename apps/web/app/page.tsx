@@ -100,13 +100,9 @@ export default async function Home() {
 
       <div className="main">
         <nav className="mobile-cats" aria-label="Categories">{(categories.length ? categories : []).map((c) => <a key={c.id} className="chip" href={`/search?category=${c.id}`}>{c.name}</a>)}</nav>
-        <section className="hero2" aria-label="Featured">
-          <div>
-            <small>Fitment first</small>
-            <h1>Parts for your exact<br />make, model &amp; year</h1>
-            <a href="/search" className="btn flat">Shop Now</a>
-          </div>
-          <div className="art"><Rotor size={270} /></div>
+        <section className="hero-banner" aria-label="Featured">
+          <h1 className="sr-only">Parts for your exact make, model &amp; year</h1>
+          <a href="/search" aria-label="Shop now: find parts by make, model and year"><img src="/parts/hero-banner.webp" alt="Sadamsa Parts: the right parts for your exact drive. A brake disc, alternator, shock absorber and spark plug." width={2000} height={786} fetchPriority="high" /></a>
         </section>
 
         <section className="features" aria-label="Why Sadamsa Parts">
