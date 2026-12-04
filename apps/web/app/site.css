@@ -171,9 +171,9 @@ a.stat { display: block; } a.stat:hover { outline: 2px solid var(--tint); }
 .contents { display: contents; }
 
 /* ───── Mobile: app-style screens (grey page, white rounded cards, black pills, floating tab bar) ───── */
-.tabbar, .mobile-cats { display: none; }
+.mobile-cats, .menu-btn, .menu-sheet, .menu-scrim { display: none; }
 @media (max-width: 760px) {
-  body { background: var(--page); padding-bottom: 104px; }
+  body { background: var(--page); padding-bottom: 24px; }
   .site-header { background: var(--page); } .navbar, .locale, .actions, .searchrow .actions { display: none; }
   .logo svg { width: 34px; height: 34px; } .logo b { font-size: 24px; }
   .searchbar { height: 52px; border: 0; border-radius: 26px; background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,.04); }
@@ -207,13 +207,7 @@ a.stat { display: block; } a.stat:hover { outline: 2px solid var(--tint); }
   .btn.flat.wa { background: #25d366; }
   footer { border: 0; margin-top: 30px; padding: 12px 0 24px; text-align: center; }
 
-  /* floating tab bar: active tab = light circle */
-  .tabbar { display: flex; position: fixed; z-index: 50; left: 18px; right: 18px; bottom: calc(14px + env(safe-area-inset-bottom)); height: 64px; padding: 0 10px; justify-content: space-between; align-items: center; background: #111; border-radius: 32px; box-shadow: 0 10px 30px rgba(0,0,0,.28); }
-  .tabbar a { flex: 1; display: grid; place-items: center; color: rgba(255,255,255,.72); }
-  .tabbar a span { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; transition: background .2s, color .2s; }
-  .tabbar a.on span { background: #fff; color: #000; }
 }
-@media (prefers-color-scheme: dark) { .tabbar { background: #2c2c2e; } }
 
 .dealer-cta .btn { margin-top: 14px; }
 
@@ -235,7 +229,6 @@ a.stat { display: block; } a.stat:hover { outline: 2px solid var(--tint); }
 .danger { border: 1px solid color-mix(in srgb, var(--red) 40%, transparent); border-radius: 12px; padding: 18px; margin: 26px 0 60px; } .danger h2 { font-size: 16px; margin: 0 0 6px; color: var(--red); } .btn.danger-btn { background: var(--red); color: #fff; }
 .photo-prev { max-width: 160px; border-radius: 10px; }
 @media (max-width: 760px) {
-  .tabbar a.req span { color: var(--pop); } .tabbar a.on.req span { background: var(--pop); color: #111; }
   .req-hero, .acct-list { background: var(--card); border-radius: 24px; } .req-hero { background: var(--pop-soft); }
   .btn.pop { background: var(--pop); }
 }
@@ -263,3 +256,19 @@ a.stat { display: block; } a.stat:hover { box-shadow: var(--shadow); }
 .catblock .va { color: var(--pop-text); font-weight: 600; }
 .banner .btn.pop { background: var(--pop); color: var(--on-pop); }
 .catblock .pic svg { color: var(--pop-text); opacity: .85; }
+
+/* ───────── Mobile hamburger menu (replaces the floating tab bar) ───────── */
+@media (max-width: 760px) {
+  .top.container { position: relative; }
+  .menu-btn { display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--card); color: var(--label); cursor: pointer; box-shadow: var(--shadow); }
+  .menu-scrim { display: block; position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,.45); opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .menu-sheet { display: flex; flex-direction: column; position: fixed; z-index: 100; top: 0; right: 0; bottom: 0; width: min(86vw, 340px); background: var(--bg); color: var(--label); padding: calc(16px + env(safe-area-inset-top)) 18px 24px; overflow-y: auto; transform: translateX(105%); transition: transform .25s ease; border-radius: 28px 0 0 28px; }
+  .menu-open .menu-scrim { opacity: 1; pointer-events: auto; } .menu-open .menu-sheet { transform: none; box-shadow: -10px 0 40px rgba(0,0,0,.25); }
+  .menu-sheet .close { align-self: flex-end; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--card); color: var(--label); font-size: 22px; cursor: pointer; }
+  .menu-sheet nav { display: flex; flex-direction: column; margin-top: 8px; }
+  .menu-sheet nav a { display: flex; justify-content: space-between; align-items: center; padding: 15px 6px; font-size: 18px; font-weight: 600; letter-spacing: -.02em; border-bottom: .5px solid var(--separator); }
+  .menu-sheet nav a.hot { color: var(--pop-text); }
+  .menu-sheet h2 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--label-tertiary); margin: 22px 6px 6px; }
+  .menu-sheet .menu-cats a { font-size: 15px; font-weight: 500; padding: 11px 6px; }
+}
+.mobile-only { display: none; } @media (max-width: 760px) { .mobile-only { display: block; } .locale { display: none; } }

@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./site.css";
 import { Header } from "@/components/Header";
-import { MobileTabBar } from "@/components/MobileTabBar";
 import { getCategories } from "@/lib/catalog";
 
 export const metadata: Metadata = {
@@ -18,7 +17,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body>
         <Header categories={categories} />
         <main>{children}</main>
-        <MobileTabBar />
         <footer><div className="container">© {new Date().getFullYear()} Sadamsa Ventures. Prices in Ghana cedi (GH₵). Dealers set their own prices and are responsible for listing accuracy.</div></footer>
       </body>
     </html>

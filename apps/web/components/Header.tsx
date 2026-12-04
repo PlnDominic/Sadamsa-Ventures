@@ -1,5 +1,6 @@
 import { SITE, FALLBACK_CATEGORIES } from "@/lib/site";
 import type { Category } from "@/lib/catalog";
+import { MobileMenu } from "./MobileMenu";
 import { Chevron, Heart, Menu, Search, User, Wheel } from "./icons";
 
 export function Header({ categories }: { categories: Category[] }) {
@@ -12,6 +13,7 @@ export function Header({ categories }: { categories: Category[] }) {
           <span><b>SADAMSA<i>PARTS</i></b></span>
         </a>
         <div className="locale"><span>English</span><span>GH₵ GHS</span></div>
+        <div className="mobile-only"><MobileMenu categories={categories} /></div>
       </div>
 
       <div className="container searchrow">
