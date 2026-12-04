@@ -301,3 +301,6 @@ a.stat { display: block; } a.stat:hover { box-shadow: var(--shadow); }
 
 /* brand logo image */
 .logo img { display: block; height: 44px; width: auto; } @media (max-width: 760px) { .logo img { height: 34px; } }
+
+/* shorter hero on desktop: trim the banner's empty top/bottom margin (all text and the button stay visible) */
+@media (min-width: 761px) { .hero-banner a { aspect-ratio: 2000 / 660; } .hero-banner img { height: 100%; object-fit: cover; object-position: 50% 25%; } }
