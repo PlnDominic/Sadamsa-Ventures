@@ -298,3 +298,6 @@ a.stat { display: block; } a.stat:hover { box-shadow: var(--shadow); }
 .dir-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
 .shop-head { display: flex; gap: 18px; align-items: center; margin: 8px 0 14px; } .shop-head h1 { margin: 0 0 4px; font-size: 28px; } .shop-loc { margin: 8px 0 0; font-size: 14px; color: var(--label-secondary); } .shop-loc a { color: var(--pop-text); }
 .shop-desc { max-width: 720px; line-height: 1.5; } .shop-h2 { font-size: 20px; margin: 28px 0 4px; } .shop-h2 small { color: var(--label-secondary); font-weight: 500; margin-left: 6px; } .crumbs { margin: 14px 0 0; font-size: 14px; }
+
+/* brand logo image */
+.logo img { display: block; height: 44px; width: auto; } @media (max-width: 760px) { .logo img { height: 34px; } }

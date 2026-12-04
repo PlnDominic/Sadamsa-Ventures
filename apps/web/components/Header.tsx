@@ -9,8 +9,7 @@ export function Header({ categories }: { categories: Category[] }) {
     <header className="site-header">
       <div className="container top">
         <a href="/" className="logo" aria-label={SITE.name}>
-          <Wheel width={44} height={44} strokeWidth={2.2} />
-          <span><b>SADAMSA<i>PARTS</i></b></span>
+          <picture><source srcSet="/logo-dark.png" media="(prefers-color-scheme: dark)" /><img src="/logo.png" alt={SITE.name} width={900} height={137} /></picture>
         </a>
         <div className="locale"><span>English</span><span>GH₵ GHS</span></div>
         <div className="mobile-only"><MobileMenu categories={categories} /></div>
