@@ -272,3 +272,9 @@ a.stat { display: block; } a.stat:hover { box-shadow: var(--shadow); }
   .menu-sheet .menu-cats a { font-size: 15px; font-weight: 500; padding: 11px 6px; }
 }
 .mobile-only { display: none; } @media (max-width: 760px) { .mobile-only { display: block; } .locale { display: none; } }
+.prod.showcase .img { background: #fff; } .prod.showcase .img img { width: 100%; height: 100%; object-fit: contain; padding: 8%; } .prod.showcase .img img[src$=".jpg"]:not([src*="spark"]) { object-fit: cover; padding: 0; }
+.prod.showcase .p { font-size: 13px; font-weight: 500; color: var(--pop-text); } .prod.showcase:hover .t { text-decoration: underline; }
+.credits { font-size: 11px; color: var(--label-tertiary); margin: 10px 0 0; line-height: 1.5; } .credits a { text-decoration: underline; text-underline-offset: 2px; }
+@media (prefers-color-scheme: dark) { .prod.showcase .img { background: #f4f4f4; } }
+.prod.showcase .img { aspect-ratio: 1 / 1; position: relative; overflow: hidden; } .prod.showcase .img img { position: absolute; inset: 0; }
+.prod.showcase .img img[src*="spark"] { object-fit: contain; padding: 6% 28%; background: #fff; }

@@ -1,3 +1,4 @@
+import { SHOWCASE } from "@/lib/showcase";
 import { formatGHS } from "@parts/shared";
 import { getCategories } from "@/lib/catalog";
 import { getSupabase } from "@/lib/supabase";
@@ -16,9 +17,22 @@ async function fetchListings(sort: string): Promise<Row[]> {
   return (data ?? []) as Row[];
 }
 
-function ProductGrid({ rows }: { rows: Row[] }) {
+function ProductGrid({ rows, showcase = false }: { rows: Row[]; showcase?: boolean }) {
   // Real listings when present; otherwise neutral placeholders (never fake products or prices).
   const items: (Row | null)[] = rows.length ? rows.slice(0, 4) : [null, null, null, null];
+  if (showcase && !rows.length) return (
+    <>
+      <div className="pgrid">
+        {SHOWCASE.map((s) => (
+          <a key={s.q} href={`/search?q=${encodeURIComponent(s.q)}`} className="prod showcase">
+            <div className="img"><img src={s.src} alt={`${s.title} (example photo)`} loading="lazy" /></div>
+            <div className="t">{s.title}</div><div className="p">Browse {s.title.toLowerCase()}</div>
+          </a>
+        ))}
+      </div>
+      <p className="credits">Example photos, not listings. {SHOWCASE.filter((s) => s.credit).map((s, i) => <span key={s.q}>{i ? " · " : ""}<a href={s.credit!.url} target="_blank" rel="noopener noreferrer">{s.title.replace(/s$/, "")}: {s.credit!.by}, {s.credit!.license}</a></span>)}</p>
+    </>
+  );
   return (
     <div className="pgrid">
       {items.map((r, i) => r ? (
@@ -121,7 +135,7 @@ export default async function Home() {
             <a className="tab on" href="/search?sort=newest">New Products</a><a className="tab" href="/search?sort=recently_updated">Recently Updated</a>
             <a className="arrow" href="/search" aria-label="Previous"><ChevronLeft width={16} height={16} /></a><a className="arrow" href="/search" aria-label="Next"><Chevron width={16} height={16} /></a>
           </div>
-          <ProductGrid rows={newest} />
+          <ProductGrid rows={newest} showcase />
         </section>
 
         <section className="banners" aria-label="Promotions">
