@@ -125,7 +125,7 @@ export default async function Home() {
         </section>
 
         <section className="banners" aria-label="Promotions">
-          <div className="banner"><h3>Request a Part</h3><p>Tell dealers what you need and compare their offers.</p><a className="btn flat sm" href="/request">Request Now</a><div className="art"><Rotor size={190} /></div></div>
+          <div className="banner"><h3>Request a Part</h3><p>Tell dealers what you need and compare their offers.</p><a className="btn flat sm pop" href="/request">Request Now</a><div className="art"><Rotor size={190} /></div></div>
           <div className="banner"><h3>Dealer Directory</h3><p>Find verified parts shops near you in Accra and Kumasi.</p><a className="btn flat sm dark" href="/dealers">Shop Now</a><div className="art"><Wheel width={170} height={170} strokeWidth={0.8} /></div></div>
         </section>
 

@@ -248,3 +248,18 @@ a.stat { display: block; } a.stat:hover { box-shadow: var(--shadow); }
 .admin-form { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-end; } .admin-form .control { width: auto; min-height: 40px; font-size: 14px; border-radius: 8px; } .admin-form .field { gap: 4px; }
 .kv { display: grid; grid-template-columns: 160px 1fr; gap: 6px 14px; font-size: 14px; margin: 12px 0; } .kv dt { color: var(--label-secondary); } .kv dd { margin: 0; }
 @media (max-width: 760px) { .kv { grid-template-columns: 1fr; } .tbl th:nth-child(n+4), .tbl td:nth-child(n+4) { display: none; } }
+
+/* ───────── Homepage: more signal orange ───────── */
+.hero2 small { color: var(--pop); font-weight: 600; }
+.hero2 .btn.flat { background: var(--pop); color: var(--on-pop); } .hero2 .btn.flat:hover { background: color-mix(in srgb, var(--pop) 88%, #fff); }
+.navlinks a[href="/request"] { color: var(--pop); opacity: 1; font-weight: 600; }
+.feat svg { color: var(--pop-text); }
+.steps div b { color: var(--pop); }
+.l2 { color: var(--pop-text); }
+.deal .link-u { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 22px; border-radius: 4px; background: var(--pop); color: var(--on-pop); font-weight: 600; font-size: 14px; text-decoration: none; } .deal .link-u:hover { background: color-mix(in srgb, var(--pop) 88%, #fff); }
+.dealer-cta .btn, .widget .btn { background: var(--pop); color: var(--on-pop); }
+.sec-head h2 { border-left: 4px solid var(--pop); padding-left: 12px; }
+.tab.on { box-shadow: inset 0 -3px 0 var(--pop); }
+.catblock .va { color: var(--pop-text); font-weight: 600; }
+.banner .btn.pop { background: var(--pop); color: var(--on-pop); }
+.catblock .pic svg { color: var(--pop-text); opacity: .85; }
