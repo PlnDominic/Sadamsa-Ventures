@@ -28,7 +28,8 @@ async function register(formData: FormData) {
 
 export default async function Register({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const { sb } = await requireUser();
-  const { data: existing } = await sb.from("dealers").select("id").limit(1).maybeSingle();
+  const { data: { user } } = await sb.auth.getUser();
+  const { data: existing } = await sb.from("dealers").select("id").eq("owner_user_id", user!.id).limit(1).maybeSingle();
   if (existing) redirect("/dealer");
   const { data: regions } = await sb.from("regions").select("id,name").order("name");
   const { error } = await searchParams;

@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-// Refreshes the Supabase session cookie and gates /dealer/* behind sign-in.
+// Refreshes the Supabase session cookie and gates /dealer/*, /favorites, /account and /request/new behind sign-in.
 // Authorization itself is enforced by RLS in the database, not by this redirect.
 export async function middleware(req: NextRequest) {
   let res = NextResponse.next({ request: req });
@@ -14,10 +14,12 @@ export async function middleware(req: NextRequest) {
     },
   });
   const { data: { user } } = await sb.auth.getUser();
-  if (!user && req.nextUrl.pathname.startsWith("/dealer/")) {
+  const path = req.nextUrl.pathname;
+  const gated = path.startsWith("/dealer/") || path === "/favorites" || path === "/account" || path === "/request/new";
+  if (!user && gated) {
     const to = req.nextUrl.clone(); to.pathname = "/login"; to.search = `?next=${encodeURIComponent(req.nextUrl.pathname)}`;
     return NextResponse.redirect(to);
   }
   return res;
 }
-export const config = { matcher: ["/dealer/:path*", "/login"] };
+export const config = { matcher: ["/dealer/:path*", "/favorites", "/account", "/request/:path*", "/login"] };

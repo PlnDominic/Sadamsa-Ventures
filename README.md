@@ -43,6 +43,13 @@ listing title + price, buyer message, buyer phone only when consent was given, o
 status actions (responded / fulfilled / closed), pagination. Form enquiries require a phone number and consent
 (no in-app chat in v1). A DB trigger lets dealers change only an inquiry's status.
 
+## Requests, saved and account (built)
+- `/request` (my requests + offers), `/request/new` (post a request, optional photo, consent required, 5/day cap in the DB), `/dealer/requests` (eligible dealers see open requests and send one offer each), `/favorites`, `/account` (name, sign out, delete account).
+- A buyer reveals a dealer's number from an offer through `POST /api/offers/:id/reveal` (service-role `reveal_offer_contact`, rate limited, buyer must own the request).
+- Account deletion calls `delete_account_data` then removes the auth user; dealer owners are told to contact support first.
+- Migration 8 closes a leak: dealer phone columns are no longer readable through the REST API. Owners read them via `dealer_private_contact()`; buyers only get them through the reveal routes. `requireDealer` now scopes to the signed-in user's own shop.
+- Signal orange (`--pop`) is the third colour, used for counts, request actions and offers. Tests: `supabase/tests/requests.sql`, `phone_privacy.sql`.
+
 ## Not built yet
 Dealer notifications for new enquiries (push/SMS/email), admin console (verification, plans, moderation), Hubtel billing + webhooks,
 shop profile editing + verification document upload, request-a-part, favorites/garage, dealer staff, CSV import.

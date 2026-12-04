@@ -21,7 +21,7 @@ export function MobileTabBar() {
     <nav className="tabbar" aria-label="Main">
       {TABS.map(({ href, label, Icon, match }) => {
         const on = match(path);
-        return <a key={href} href={href} className={on ? "on" : ""} aria-label={label} aria-current={on ? "page" : undefined}><span><Icon /></span></a>;
+        return <a key={href} href={href} className={`${on ? "on" : ""}${href === "/request" ? " req" : ""}`} aria-label={label} aria-current={on ? "page" : undefined}><span><Icon /></span></a>;
       })}
     </nav>
   );
