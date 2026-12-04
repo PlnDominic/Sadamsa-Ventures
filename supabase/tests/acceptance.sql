@@ -62,7 +62,11 @@ set local request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000b2';
 update listings set price_ghs = 1 where id='11111111-1111-1111-1111-111111111111';
 \echo '--- dealer B self-approving verification (expect ERROR admin-controlled)'
 update dealers set verification_status='verified' where id='d0000000-0000-0000-0000-00000000000b';
-\echo '--- dealer B role escalation (expect ERROR)'
+rollback;
+begin;
+set local role authenticated;
+set local request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000b2';
+\echo '--- dealer B role escalation (expect ERROR role changes require admin)'
 update profiles set role='admin' where id='00000000-0000-0000-0000-0000000000b2';
 rollback;
 
@@ -75,4 +79,29 @@ select count(*) from listings;
 select count(*) from payments;
 \echo '--- public_dealers exposes no phone (columns):'
 select string_agg(column_name, ',') from information_schema.columns where table_name='public_dealers';
+rollback;
+
+-- Dealer self-registration safety (new)
+begin;
+set local role authenticated;
+set local request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000b2';
+\echo '--- dealer inserting self as verified (expect ERROR row-level security)'
+insert into dealers(owner_user_id,business_name,slug,public_phone,verification_status) values ('00000000-0000-0000-0000-0000000000b2','Evil','evil','+233200000002','verified');
+rollback;
+begin;
+set local role authenticated;
+set local request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000b2';
+\echo '--- legit registration (pending verification) allowed, then start_trial works once'
+insert into dealers(owner_user_id,business_name,slug,public_phone,verification_status) values ('00000000-0000-0000-0000-0000000000b2','Ok Shop','ok-shop','+233200000002','pending');
+select start_trial((select id from dealers where slug='ok-shop')) is not null as trial_started;
+\echo '--- second trial (expect ERROR Trial already used)'
+select start_trial((select id from dealers where slug='ok-shop'));
+rollback;
+\echo '--- dealer_can_publish: pending-verification dealer with trial is eligible'
+begin;
+insert into dealers(id,owner_user_id,business_name,slug,public_phone,verification_status) values ('d0000000-0000-0000-0000-0000000000cc','00000000-0000-0000-0000-0000000000b2','Pending Co','pending-co','+233200000002','pending');
+insert into dealer_subscriptions(dealer_id,plan_id,status,price_snapshot,plan_snapshot,end_at) select 'd0000000-0000-0000-0000-0000000000cc',id,'trial',0,'{}',now()+interval '5 days' from subscription_plans limit 1;
+select dealer_can_publish('d0000000-0000-0000-0000-0000000000cc') as eligible_when_setting_on;
+update app_settings set value='{"enabled":false}' where key='allow_publish_while_verification_pending';
+select dealer_can_publish('d0000000-0000-0000-0000-0000000000cc') as eligible_when_setting_off;
 rollback;

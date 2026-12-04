@@ -22,5 +22,14 @@ Apply migrations then seed with the Supabase CLI (`supabase db push && psql … 
 Anonymous browsing; OTP only for garage/inquiries/reviews. Dealers may publish while verification is pending
 (but need an active/trial/grace subscription). Payments via Hubtel (webhook-verified, idempotent). Catalogue curated manually.
 
+## Dealer side (built)
+Phone-OTP sign-in, shop registration, dashboard (counts, billing status, free-trial start), listings management
+(publish / pause / sold / archive, stock updates), guided listing form (category, part, multi-vehicle fitment with year
+ranges, OEM number, price modes, up to 8 photos compressed client-side with EXIF stripped), billing page.
+Run `supabase/tests/*.sql` against a scratch DB to verify RLS and the end-to-end dealer flow.
+
+Requires in Supabase: Phone auth enabled with an SMS provider (Ghana provider via auth hook, or Twilio for testing).
+
 ## Not built yet
-Listing detail + protected contact reveal, dealer portal, admin console, OTP auth, Hubtel billing, request-a-part (`/request`), image upload.
+Listing detail + protected contact reveal, admin console (verification, plans, moderation), Hubtel billing + webhooks,
+shop profile editing + verification document upload, request-a-part, favorites/garage, dealer staff, CSV import.

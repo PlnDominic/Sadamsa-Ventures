@@ -106,6 +106,38 @@
   .navlinks { display: none; } .features, .catblocks { grid-template-columns: repeat(2, 1fr); } .pgrid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 640px) {
-  .searchrow { flex-wrap: wrap; } .searchbar select { width: 110px; } .actions { margin-left: auto; } .checkout span:last-child { display: none; }
+  .searchrow { flex-wrap: wrap; gap: 10px; } .searchbar { flex: 1 1 100%; order: 2; } .searchbar select { width: 116px; } .searchbar button span, .searchbar button { padding: 0 16px; } .actions { order: 1; margin-left: auto; } .checkout span:last-child { display: none; }
   .hero2 { grid-template-columns: 1fr; padding: 28px 24px; } .hero2 .art { display: none; } .banners, .catblocks, .features { grid-template-columns: 1fr; }
 }
+
+/* ───── Dealer area ───── */
+.narrow { max-width: 460px; padding-top: 48px; padding-bottom: 80px; } .narrow-form { max-width: 720px; padding: 8px 0 80px; }
+.page-title { font-size: clamp(26px, 4vw, 34px); font-weight: 600; letter-spacing: -.03em; margin: 28px 0 6px; }
+.lede { color: var(--label-secondary); margin: 0 0 22px; font-size: 16px; }
+.subnav { display: flex; gap: 6px; border-bottom: .5px solid var(--separator); padding-top: 14px; overflow-x: auto; }
+.subnav a { padding: 10px 16px; font-size: 14px; color: var(--label-secondary); border-bottom: 3px solid transparent; white-space: nowrap; } .subnav a:hover { color: var(--label); border-color: var(--tint); }
+.form-card { display: flex; flex-direction: column; gap: 14px; background: var(--bg-secondary); border-radius: 12px; padding: 24px; }
+.form-card h2 { font-size: 16px; font-weight: 600; letter-spacing: 0; margin: 14px 0 0; padding-top: 14px; border-top: .5px solid var(--separator); } .form-card h2:first-child { margin-top: 0; padding-top: 0; border: 0; }
+.form-card .control { min-height: 44px; border-radius: 8px; font-size: 15px; } .area { min-height: 90px; padding: 12px 16px; resize: vertical; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; } .check input { margin-top: 4px; accent-color: var(--label); width: 18px; height: 18px; }
+.err { color: var(--red); font-size: 14px; margin: 6px 0; font-weight: 500; }
+.fitrow { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 8px; align-items: center; }
+.photos { display: flex; flex-wrap: wrap; gap: 10px; } .ph-thumb, .ph-add { width: 96px; height: 96px; border-radius: 8px; position: relative; overflow: hidden; background: var(--surface); border: .5px solid var(--separator); }
+.ph-thumb img { width: 100%; height: 100%; object-fit: cover; } .ph-thumb button { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border-radius: 50%; border: 0; background: rgba(0,0,0,.65); color: #fff; cursor: pointer; }
+.ph-thumb i { position: absolute; bottom: 4px; left: 4px; font-size: 10px; font-style: normal; background: var(--tint); color: var(--on-tint); padding: 1px 6px; border-radius: 3px; font-weight: 600; }
+.ph-add { display: grid; place-items: center; border-style: dashed; cursor: pointer; color: var(--label-secondary); font-size: 14px; }
+.actions-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.landing-hero { text-align: center; padding: 72px 0 40px; max-width: 760px; margin: 0 auto; } .landing-hero small { color: var(--label-secondary); letter-spacing: .1em; text-transform: uppercase; font-size: 12px; }
+.landing-hero h1 { font-size: clamp(30px, 5vw, 48px); font-weight: 600; letter-spacing: -.035em; margin: 12px 0; line-height: 1.1; } .landing-hero p { color: var(--label-secondary); font-size: 18px; margin: 0 0 26px; }
+.landing-hero .btn.flat { margin: 4px; } .btn.flat.secondary { background: transparent; color: var(--label); box-shadow: inset 0 0 0 1.5px var(--label); }
+.steps3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; padding: 20px 0 80px; } .steps3 div { background: var(--bg-secondary); border-radius: 12px; padding: 26px; }
+.steps3 b { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--tint); color: var(--on-tint); } .steps3 h3 { font-size: 18px; margin: 14px 0 6px; letter-spacing: -.02em; } .steps3 p { margin: 0; color: var(--label-secondary); font-size: 14px; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0; } .stat { background: var(--bg-secondary); border-radius: 12px; padding: 20px; } .stat b { display: block; font-size: 26px; font-weight: 600; letter-spacing: -.03em; } .stat span { font-size: 13px; color: var(--label-secondary); }
+.quick { display: flex; gap: 10px; margin: 8px 0 12px; } .pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 980px; background: var(--bg-secondary); color: var(--label-secondary); text-transform: capitalize; } .pill.ok { background: var(--tint); color: var(--on-tint); }
+.banner-strip { display: flex; align-items: center; justify-content: space-between; gap: 14px; background: var(--tint); color: var(--on-tint); border-radius: 12px; padding: 18px 22px; margin: 14px 0; } .banner-strip.warn { background: var(--orange); color: #fff; } .banner-strip .btn { background: var(--ink); color: var(--ink-text); }
+.head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lrows { display: flex; flex-direction: column; border-top: .5px solid var(--separator); } .lrow { display: grid; grid-template-columns: 1fr auto auto auto; gap: 14px; align-items: center; padding: 14px 0; border-bottom: .5px solid var(--separator); }
+.inline { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; } .mini-sel { min-height: 36px !important; width: auto; font-size: 13px !important; padding: 0 30px 0 10px !important; border-radius: 6px !important; } .btn.flat.sm { min-height: 34px; padding: 0 12px; font-size: 13px; margin: 0; }
+.dl { display: grid; gap: 0; max-width: 560px; } .dl div { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: .5px solid var(--separator); } .dl dt { color: var(--label-secondary); } .dl dd { margin: 0; font-weight: 500; text-transform: capitalize; }
+@media (max-width: 760px) { .row2, .row3, .tiles, .steps3 { grid-template-columns: 1fr; } .fitrow { grid-template-columns: 1fr 1fr; } .fitrow select:first-child { grid-column: 1 / -1; } .lrow { grid-template-columns: 1fr auto; } .lrow .inline { grid-column: 1 / -1; } }
