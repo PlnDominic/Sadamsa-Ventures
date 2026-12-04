@@ -50,6 +50,13 @@ status actions (responded / fulfilled / closed), pagination. Form enquiries requ
 - Migration 8 closes a leak: dealer phone columns are no longer readable through the REST API. Owners read them via `dealer_private_contact()`; buyers only get them through the reveal routes. `requireDealer` now scopes to the signed-in user's own shop.
 - Signal orange (`--pop`) is the third colour, used for counts, request actions and offers. Tests: `supabase/tests/requests.sql`, `phone_privacy.sql`.
 
+## Admin console (built)
+`/admin` (staff only; non-staff get a 404): overview counts, dealer review (`/admin/dealers`, verify / needs info / reject / suspend with a mandatory reason), manual subscription grants, report moderation (remove listing, suspend dealer, dismiss), plans, settings (trial, publish-while-pending, listing expiry, reveal limits), team roles, audit log.
+- Moderators see Reports and the audit log only; admins see everything.
+- Critical actions are database functions (`admin_review_dealer`, `admin_grant_subscription`, `admin_resolve_report`, `admin_set_role`) that check the caller's role and write the audit log in the same transaction. Plan and setting edits are audited by trigger. Tests: `supabase/tests/admin.sql`.
+- **First admin:** role changes need an admin, so promote yourself once in the Supabase SQL editor after signing in with your phone:
+  `update profiles set role = 'admin' where phone = '+233XXXXXXXXX';`
+
 ## Not built yet
 Dealer notifications for new enquiries (push/SMS/email), admin console (verification, plans, moderation), Hubtel billing + webhooks,
 shop profile editing + verification document upload, request-a-part, favorites/garage, dealer staff, CSV import.
