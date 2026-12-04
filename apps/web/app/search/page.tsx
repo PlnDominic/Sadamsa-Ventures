@@ -2,11 +2,12 @@ import { CONDITIONS, CONFIDENCE, STOCK, formatGHS, type Condition, type Stock, t
 import { VehicleSearch } from "@/components/VehicleSearch";
 import { getCategories, getModels } from "@/lib/catalog";
 import { getSupabase } from "@/lib/supabase";
+import { imageUrl } from "@/lib/images";
 
 export const metadata = { title: "Search parts" };
 type Sp = { model?: string; year?: string; q?: string; category?: string; condition?: string; sort?: string };
 type Row = { listing_id: string; title: string; price_type: string; price_ghs: number | null; condition: Condition; stock_status: Stock;
-  dealer_name: string; locality: string | null; city: string | null; verification_status: string; fitment_confidence: Confidence; total_count: number };
+  dealer_name: string; locality: string | null; city: string | null; verification_status: string; fitment_confidence: Confidence; primary_image: string | null; total_count: number };
 
 export default async function Search({ searchParams }: { searchParams: Promise<Sp> }) {
   const sp = await searchParams;
@@ -48,8 +49,8 @@ export default async function Search({ searchParams }: { searchParams: Promise<S
       ) : (
         <div className="cards">
           {rows.map((r) => (
-            <a key={r.listing_id} href={`/listing/${r.listing_id}`} className="card">
-              <div className="thumb"><span>No photo</span><span className="badge">{CONDITIONS[r.condition]}</span></div>
+            <a key={r.listing_id} href={`/listing/${r.listing_id}${modelId ? `?model=${modelId}${year ? `&year=${year}` : ""}` : ""}`} className="card">
+              <div className="thumb">{r.primary_image ? <img src={imageUrl(r.primary_image)!} alt="" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <span>No photo</span>}<span className="badge">{CONDITIONS[r.condition]}</span></div>
               <div className="body">
                 <h3>{r.title}</h3>
                 <div className="price">{r.price_type === "quote_required" ? "Request quote" : formatGHS(r.price_ghs)}{r.price_type === "negotiable" && <span className="meta"> · negotiable</span>}</div>

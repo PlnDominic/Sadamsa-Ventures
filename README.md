@@ -30,6 +30,13 @@ Run `supabase/tests/*.sql` against a scratch DB to verify RLS and the end-to-end
 
 Requires in Supabase: Phone auth enabled with an SMS provider (Ghana provider via auth hook, or Twilio for testing).
 
+## Buyer listing page (built)
+`/listing/[id]`: photo gallery, fitment chips with confidence labels, "fits your vehicle" banner (from `?model=&year=`),
+protected phone reveal + WhatsApp deep link (prefilled with listing title/ID/vehicle), enquiry form with consent,
+directions, save/share/report, Product JSON-LD. Dealer numbers are never in page HTML: they come from
+`reveal_dealer_contact()` which is **service-role only** and rate-limited by salted IP hash (set `SUPABASE_SERVICE_ROLE_KEY`
+and `CONTACT_HASH_SALT` on the server; never expose them to the browser). Each reveal/enquiry is logged to `inquiries`.
+
 ## Not built yet
-Listing detail + protected contact reveal, admin console (verification, plans, moderation), Hubtel billing + webhooks,
+Admin console (verification, plans, moderation), Hubtel billing + webhooks,
 shop profile editing + verification document upload, request-a-part, favorites/garage, dealer staff, CSV import.

@@ -1,12 +1,13 @@
 import { formatGHS } from "@parts/shared";
 import { getCategories } from "@/lib/catalog";
 import { getSupabase } from "@/lib/supabase";
+import { imageUrl } from "@/lib/images";
 import { SideCategories } from "@/components/Header";
 import { Chevron, ChevronLeft, Headset, Mobile, Rotor, Shield, Tools, Truck, Wheel } from "@/components/icons";
 
 export const revalidate = 300;
 
-type Row = { listing_id: string; title: string; price_type: string; price_ghs: number | null; stock_status: string; dealer_name: string; locality: string | null };
+type Row = { listing_id: string; title: string; price_type: string; price_ghs: number | null; stock_status: string; dealer_name: string; locality: string | null; primary_image: string | null };
 
 async function fetchListings(sort: string): Promise<Row[]> {
   const sb = getSupabase();
@@ -22,7 +23,7 @@ function ProductGrid({ rows }: { rows: Row[] }) {
     <div className="pgrid">
       {items.map((r, i) => r ? (
         <a key={r.listing_id} href={`/listing/${r.listing_id}`} className="prod">
-          <div className="img"><Wheel className="ph" width={64} height={64} strokeWidth={1} />{r.stock_status === "out_of_stock" && <span className="oos">Out Of<br />Stock</span>}</div>
+          <div className="img">{r.primary_image ? <img src={imageUrl(r.primary_image)!} alt="" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <Wheel className="ph" width={64} height={64} strokeWidth={1} />}{r.stock_status === "out_of_stock" && <span className="oos">Out Of<br />Stock</span>}</div>
           <div className="t">{r.title}</div>
           <div className="p">{r.price_type === "quote_required" ? "Request quote" : formatGHS(r.price_ghs)}</div>
           <div className="m">{r.dealer_name}{r.locality ? ` · ${r.locality}` : ""}</div>

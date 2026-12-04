@@ -141,3 +141,22 @@
 .inline { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; } .mini-sel { min-height: 36px !important; width: auto; font-size: 13px !important; padding: 0 30px 0 10px !important; border-radius: 6px !important; } .btn.flat.sm { min-height: 34px; padding: 0 12px; font-size: 13px; margin: 0; }
 .dl { display: grid; gap: 0; max-width: 560px; } .dl div { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: .5px solid var(--separator); } .dl dt { color: var(--label-secondary); } .dl dd { margin: 0; font-weight: 500; text-transform: capitalize; }
 @media (max-width: 760px) { .row2, .row3, .tiles, .steps3 { grid-template-columns: 1fr; } .fitrow { grid-template-columns: 1fr 1fr; } .fitrow select:first-child { grid-column: 1 / -1; } .lrow { grid-template-columns: 1fr auto; } .lrow .inline { grid-column: 1 / -1; } }
+
+/* ───── Listing detail ───── */
+.listing { padding-bottom: 80px; } .crumbs { font-size: 13px; color: var(--label-secondary); padding: 18px 0; } .crumbs a:hover { text-decoration: underline; }
+.ldetail { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: start; }
+.gal-main { aspect-ratio: 4/3; background: var(--thumb); border-radius: 6px; overflow: hidden; display: grid; place-items: center; } .gal-main img { width: 100%; height: 100%; object-fit: contain; } .gal-main.empty { color: var(--label-tertiary); }
+.gal-thumbs { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; } .gal-thumbs button { width: 72px; height: 72px; flex: none; padding: 0; border: 2px solid transparent; border-radius: 6px; overflow: hidden; background: var(--thumb); cursor: pointer; } .gal-thumbs button.on { border-color: var(--tint); } .gal-thumbs img { width: 100%; height: 100%; object-fit: cover; }
+.linfo { display: flex; flex-direction: column; gap: 12px; } .linfo h1 { font-size: clamp(24px, 3vw, 32px); font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
+.lprice { font-size: 30px; font-weight: 700; letter-spacing: -.03em; } .lprice small { font-size: 14px; font-weight: 400; color: var(--label-secondary); }
+.fitbanner { font-size: 14px; border-radius: 8px; padding: 12px 14px; margin: 12px 0 0; background: var(--bg-secondary); } .fitbanner.ok { border-left: 4px solid var(--green); } .fitbanner.warn { border-left: 4px solid var(--tint); }
+.fitchips { display: flex; flex-wrap: wrap; gap: 8px; } .chip.static { min-height: 32px; font-size: 13px; padding: 0 12px; } .chip.static em { font-style: normal; color: var(--label-secondary); margin-left: 4px; }
+.contact { display: flex; flex-direction: column; gap: 10px; background: var(--bg-secondary); border-radius: 12px; padding: 18px; margin-top: 4px; }
+.btn.flat.big { min-height: 48px; justify-content: center; width: 100%; font-size: 15px; } .btn.flat.wa { background: #25d366; color: #0b2e17; } .btn.flat.wa:hover { background: #3be07a; }
+.revealed { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: var(--surface); border-radius: 8px; padding: 12px 14px; } .revealed small { width: 100%; color: var(--label-secondary); } .revealed .phone { font-size: 22px; font-weight: 700; letter-spacing: .01em; margin-right: auto; }
+.enq { display: flex; flex-direction: column; gap: 10px; } .enq .control { border-radius: 8px; }
+.mini-actions { display: flex; gap: 18px; justify-content: center; padding-top: 6px; font-size: 13px; } .mini-actions a, .mini-actions button { background: none; border: 0; color: var(--label-secondary); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 4px; } .mini-actions a:hover, .mini-actions button:hover { color: var(--label); }
+.dealercard { border: .5px solid var(--separator); border-radius: 12px; padding: 16px; } .dealercard b { margin-right: 8px; } .dealercard p { margin: 6px 0 0; font-size: 13px; color: var(--label-secondary); }
+.lspecs { max-width: 760px; margin-top: 40px; } .lspecs h2 { font-size: 20px; font-weight: 500; letter-spacing: 0; margin: 28px 0 10px; } .desc { white-space: pre-wrap; margin: 0; color: var(--label-secondary); }
+@media (max-width: 860px) { .ldetail { grid-template-columns: 1fr; gap: 22px; } }
+.linfo .pill { align-self: flex-start; } .dl dt { text-transform: capitalize; }
