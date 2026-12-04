@@ -1,0 +1,247 @@
+-- Seed: reference + starter catalogue (generated from concept doc Appendices A/B).
+-- Generations/variants are intentionally NOT seeded: they must be curated and source-flagged.
+
+insert into regions(name) values ('Greater Accra'),('Ashanti'),('Western'),('Western North'),('Central'),('Eastern'),('Volta'),('Oti'),('Northern'),('Savannah'),('North East'),('Upper East'),('Upper West'),('Bono'),('Bono East'),('Ahafo') on conflict do nothing;
+
+insert into vehicle_makes(canonical_name,slug,aliases) values
+('Toyota','toyota','{}'),
+('Honda','honda','{}'),
+('Nissan','nissan','{}'),
+('Hyundai','hyundai','{}'),
+('Kia','kia','{}'),
+('Mitsubishi','mitsubishi','{}'),
+('Suzuki','suzuki','{}'),
+('Mazda','mazda','{}'),
+('Ford','ford','{}'),
+('Mercedes-Benz','mercedes-benz','{Mercedes,Benz}'),
+('BMW','bmw','{}'),
+('Volkswagen','volkswagen','{VW}'),
+('Lexus','lexus','{}'),
+('Chevrolet','chevrolet','{Chevy}'),
+('Jeep','jeep','{}')
+on conflict do nothing;
+
+insert into vehicle_models(make_id,canonical_name,slug,aliases,vehicle_type,launch_priority) values
+((select id from vehicle_makes where canonical_name='Toyota'),'Corolla','corolla','{}','Sedan / hatchback',1),
+((select id from vehicle_makes where canonical_name='Toyota'),'Camry','camry','{}','Sedan',1),
+((select id from vehicle_makes where canonical_name='Toyota'),'Vitz / Yaris','vitz-yaris','{"Vitz","Yaris"}','Hatchback',1),
+((select id from vehicle_makes where canonical_name='Toyota'),'RAV4','rav4','{}','SUV',1),
+((select id from vehicle_makes where canonical_name='Toyota'),'Hilux','hilux','{}','Pickup',1),
+((select id from vehicle_makes where canonical_name='Toyota'),'Land Cruiser / Prado','land-cruiser-prado','{"Land Cruiser","Prado"}','SUV / 4x4',1),
+((select id from vehicle_makes where canonical_name='Toyota'),'Highlander','highlander','{}','SUV',1),
+((select id from vehicle_makes where canonical_name='Toyota'),'Matrix','matrix','{}','Hatchback / wagon',1),
+((select id from vehicle_makes where canonical_name='Toyota'),'Avensis','avensis','{}','Sedan / wagon',2),
+((select id from vehicle_makes where canonical_name='Toyota'),'Aqua / Prius','aqua-prius','{"Aqua","Prius"}','Hybrid hatchback',2),
+((select id from vehicle_makes where canonical_name='Toyota'),'Probox / Succeed','probox-succeed','{"Probox","Succeed"}','Van / wagon',2),
+((select id from vehicle_makes where canonical_name='Honda'),'Civic','civic','{}','Sedan / hatchback',1),
+((select id from vehicle_makes where canonical_name='Honda'),'Accord','accord','{}','Sedan',1),
+((select id from vehicle_makes where canonical_name='Honda'),'CR-V','cr-v','{}','SUV',1),
+((select id from vehicle_makes where canonical_name='Honda'),'Fit / Jazz','fit-jazz','{"Fit","Jazz"}','Hatchback',1),
+((select id from vehicle_makes where canonical_name='Honda'),'Pilot','pilot','{}','SUV',2),
+((select id from vehicle_makes where canonical_name='Nissan'),'Sunny / Almera','sunny-almera','{"Sunny","Almera"}','Sedan',1),
+((select id from vehicle_makes where canonical_name='Nissan'),'Altima','altima','{}','Sedan',1),
+((select id from vehicle_makes where canonical_name='Nissan'),'X-Trail','x-trail','{}','SUV',1),
+((select id from vehicle_makes where canonical_name='Nissan'),'Pathfinder','pathfinder','{}','SUV',2),
+((select id from vehicle_makes where canonical_name='Nissan'),'Navara','navara','{}','Pickup',2),
+((select id from vehicle_makes where canonical_name='Nissan'),'Note','note','{}','Hatchback',2),
+((select id from vehicle_makes where canonical_name='Hyundai'),'Elantra','elantra','{}','Sedan',1),
+((select id from vehicle_makes where canonical_name='Hyundai'),'Sonata','sonata','{}','Sedan',1),
+((select id from vehicle_makes where canonical_name='Hyundai'),'Tucson','tucson','{}','SUV',1),
+((select id from vehicle_makes where canonical_name='Hyundai'),'Santa Fe','santa-fe','{}','SUV',1),
+((select id from vehicle_makes where canonical_name='Hyundai'),'Accent','accent','{}','Sedan / hatchback',2),
+((select id from vehicle_makes where canonical_name='Kia'),'Sportage','sportage','{}','SUV',1),
+((select id from vehicle_makes where canonical_name='Kia'),'Sorento','sorento','{}','SUV',1),
+((select id from vehicle_makes where canonical_name='Kia'),'Rio','rio','{}','Sedan / hatchback',2),
+((select id from vehicle_makes where canonical_name='Kia'),'Picanto / Morning','picanto-morning','{"Picanto","Morning"}','Hatchback',2),
+((select id from vehicle_makes where canonical_name='Kia'),'Cerato / Forte','cerato-forte','{"Cerato","Forte"}','Sedan',2),
+((select id from vehicle_makes where canonical_name='Mitsubishi'),'Lancer','lancer','{}','Sedan',2),
+((select id from vehicle_makes where canonical_name='Mitsubishi'),'Outlander','outlander','{}','SUV',2),
+((select id from vehicle_makes where canonical_name='Mitsubishi'),'Pajero / Montero','pajero-montero','{"Pajero","Montero"}','SUV / 4x4',2),
+((select id from vehicle_makes where canonical_name='Suzuki'),'Swift','swift','{}','Hatchback',2),
+((select id from vehicle_makes where canonical_name='Suzuki'),'Vitara / Grand Vitara','vitara-grand-vitara','{"Vitara","Grand Vitara"}','SUV',2),
+((select id from vehicle_makes where canonical_name='Mazda'),'Mazda 3','mazda-3','{}','Sedan / hatchback',2),
+((select id from vehicle_makes where canonical_name='Mazda'),'Mazda 6','mazda-6','{}','Sedan',2),
+((select id from vehicle_makes where canonical_name='Mazda'),'CX-5','cx-5','{}','SUV',2),
+((select id from vehicle_makes where canonical_name='Ford'),'Focus','focus','{}','Sedan / hatchback',2),
+((select id from vehicle_makes where canonical_name='Ford'),'Escape / Kuga','escape-kuga','{"Escape","Kuga"}','SUV',2),
+((select id from vehicle_makes where canonical_name='Ford'),'Ranger','ranger','{}','Pickup',2),
+((select id from vehicle_makes where canonical_name='Mercedes-Benz'),'C-Class','c-class','{}','Sedan',2),
+((select id from vehicle_makes where canonical_name='Mercedes-Benz'),'E-Class','e-class','{}','Sedan',2),
+((select id from vehicle_makes where canonical_name='BMW'),'3 Series','3-series','{}','Sedan',3),
+((select id from vehicle_makes where canonical_name='BMW'),'5 Series','5-series','{}','Sedan',3),
+((select id from vehicle_makes where canonical_name='Volkswagen'),'Golf','golf','{}','Hatchback',3),
+((select id from vehicle_makes where canonical_name='Volkswagen'),'Passat','passat','{}','Sedan',3),
+((select id from vehicle_makes where canonical_name='Lexus'),'RX','rx','{}','SUV',2),
+((select id from vehicle_makes where canonical_name='Lexus'),'ES','es','{}','Sedan',3),
+((select id from vehicle_makes where canonical_name='Chevrolet'),'Cruze','cruze','{}','Sedan',3),
+((select id from vehicle_makes where canonical_name='Chevrolet'),'Equinox','equinox','{}','SUV',3),
+((select id from vehicle_makes where canonical_name='Jeep'),'Grand Cherokee','grand-cherokee','{}','SUV',3)
+on conflict do nothing;
+
+insert into part_categories(name,slug,sort_order) values
+('Electricals','electricals',0),
+('Electronics & control','electronics-control',1),
+('Mechanical / engine','mechanical-engine',2),
+('Braking','braking',3),
+('Suspension & steering','suspension-steering',4),
+('Cooling & HVAC','cooling-hvac',5),
+('Body / exterior','body-exterior',6),
+('Interior','interior',7),
+('Fuel & exhaust','fuel-exhaust',8),
+('Wheels & tyres','wheels-tyres',9),
+('Service / consumables','service-consumables',10),
+('Accessories','accessories',11)
+on conflict do nothing;
+
+insert into parts(canonical_name,slug,category_id) values
+('Alternator','alternator',(select id from part_categories where slug='electricals')),
+('Starter motor','starter-motor',(select id from part_categories where slug='electricals')),
+('Battery','battery',(select id from part_categories where slug='electricals')),
+('Wiring harness','wiring-harness',(select id from part_categories where slug='electricals')),
+('Fuse box','fuse-box',(select id from part_categories where slug='electricals')),
+('Relay','relay',(select id from part_categories where slug='electricals')),
+('Ignition coil','ignition-coil',(select id from part_categories where slug='electricals')),
+('Spark plug','spark-plug',(select id from part_categories where slug='electricals')),
+('Switch','switch',(select id from part_categories where slug='electricals')),
+('Window motor','window-motor',(select id from part_categories where slug='electricals')),
+('Lighting connector','lighting-connector',(select id from part_categories where slug='electricals')),
+('ECU / Engine control module','ecu-engine-control-module',(select id from part_categories where slug='electronics-control')),
+('ABS control module','abs-control-module',(select id from part_categories where slug='electronics-control')),
+('Airbag module','airbag-module',(select id from part_categories where slug='electronics-control')),
+('Oxygen sensor','oxygen-sensor',(select id from part_categories where slug='electronics-control')),
+('Crankshaft sensor','crankshaft-sensor',(select id from part_categories where slug='electronics-control')),
+('Camshaft sensor','camshaft-sensor',(select id from part_categories where slug='electronics-control')),
+('MAF / MAP sensor','maf-map-sensor',(select id from part_categories where slug='electronics-control')),
+('Wheel speed sensor','wheel-speed-sensor',(select id from part_categories where slug='electronics-control')),
+('Infotainment / head unit','infotainment-head-unit',(select id from part_categories where slug='electronics-control')),
+('Instrument cluster','instrument-cluster',(select id from part_categories where slug='electronics-control')),
+('Camera','camera',(select id from part_categories where slug='electronics-control')),
+('Key / immobilizer module','key-immobilizer-module',(select id from part_categories where slug='electronics-control')),
+('Engine assembly','engine-assembly',(select id from part_categories where slug='mechanical-engine')),
+('Cylinder head','cylinder-head',(select id from part_categories where slug='mechanical-engine')),
+('Engine block','engine-block',(select id from part_categories where slug='mechanical-engine')),
+('Piston','piston',(select id from part_categories where slug='mechanical-engine')),
+('Crankshaft','crankshaft',(select id from part_categories where slug='mechanical-engine')),
+('Timing belt / chain','timing-belt-chain',(select id from part_categories where slug='mechanical-engine')),
+('Oil pump','oil-pump',(select id from part_categories where slug='mechanical-engine')),
+('Engine mount','engine-mount',(select id from part_categories where slug='mechanical-engine')),
+('Gasket set','gasket-set',(select id from part_categories where slug='mechanical-engine')),
+('Belt','belt',(select id from part_categories where slug='mechanical-engine')),
+('Pulley','pulley',(select id from part_categories where slug='mechanical-engine')),
+('Clutch','clutch',(select id from part_categories where slug='mechanical-engine')),
+('Gearbox / transmission','gearbox-transmission',(select id from part_categories where slug='mechanical-engine')),
+('Differential','differential',(select id from part_categories where slug='mechanical-engine')),
+('Driveshaft','driveshaft',(select id from part_categories where slug='mechanical-engine')),
+('CV joint','cv-joint',(select id from part_categories where slug='mechanical-engine')),
+('Brake pad set','brake-pad-set',(select id from part_categories where slug='braking')),
+('Brake disc / rotor','brake-disc-rotor',(select id from part_categories where slug='braking')),
+('Brake drum','brake-drum',(select id from part_categories where slug='braking')),
+('Brake caliper','brake-caliper',(select id from part_categories where slug='braking')),
+('Master cylinder','master-cylinder',(select id from part_categories where slug='braking')),
+('Brake booster','brake-booster',(select id from part_categories where slug='braking')),
+('Brake hose','brake-hose',(select id from part_categories where slug='braking')),
+('Handbrake component','handbrake-component',(select id from part_categories where slug='braking')),
+('Shock absorber','shock-absorber',(select id from part_categories where slug='suspension-steering')),
+('Strut','strut',(select id from part_categories where slug='suspension-steering')),
+('Spring','spring',(select id from part_categories where slug='suspension-steering')),
+('Control arm','control-arm',(select id from part_categories where slug='suspension-steering')),
+('Ball joint','ball-joint',(select id from part_categories where slug='suspension-steering')),
+('Bushing','bushing',(select id from part_categories where slug='suspension-steering')),
+('Tie rod','tie-rod',(select id from part_categories where slug='suspension-steering')),
+('Steering rack','steering-rack',(select id from part_categories where slug='suspension-steering')),
+('Steering pump','steering-pump',(select id from part_categories where slug='suspension-steering')),
+('Wheel hub','wheel-hub',(select id from part_categories where slug='suspension-steering')),
+('Bearing','bearing',(select id from part_categories where slug='suspension-steering')),
+('Radiator','radiator',(select id from part_categories where slug='cooling-hvac')),
+('Condenser','condenser',(select id from part_categories where slug='cooling-hvac')),
+('AC compressor','ac-compressor',(select id from part_categories where slug='cooling-hvac')),
+('Evaporator','evaporator',(select id from part_categories where slug='cooling-hvac')),
+('Cooling fan','cooling-fan',(select id from part_categories where slug='cooling-hvac')),
+('Thermostat','thermostat',(select id from part_categories where slug='cooling-hvac')),
+('Water pump','water-pump',(select id from part_categories where slug='cooling-hvac')),
+('Hose','hose',(select id from part_categories where slug='cooling-hvac')),
+('Heater core','heater-core',(select id from part_categories where slug='cooling-hvac')),
+('Blower motor','blower-motor',(select id from part_categories where slug='cooling-hvac')),
+('AC control','ac-control',(select id from part_categories where slug='cooling-hvac')),
+('Headlamp','headlamp',(select id from part_categories where slug='body-exterior')),
+('Tail lamp','tail-lamp',(select id from part_categories where slug='body-exterior')),
+('Bumper','bumper',(select id from part_categories where slug='body-exterior')),
+('Bonnet / hood','bonnet-hood',(select id from part_categories where slug='body-exterior')),
+('Fender','fender',(select id from part_categories where slug='body-exterior')),
+('Door','door',(select id from part_categories where slug='body-exterior')),
+('Tailgate','tailgate',(select id from part_categories where slug='body-exterior')),
+('Grille','grille',(select id from part_categories where slug='body-exterior')),
+('Side mirror','side-mirror',(select id from part_categories where slug='body-exterior')),
+('Windscreen','windscreen',(select id from part_categories where slug='body-exterior')),
+('Quarter glass','quarter-glass',(select id from part_categories where slug='body-exterior')),
+('Door handle','door-handle',(select id from part_categories where slug='body-exterior')),
+('Bracket','bracket',(select id from part_categories where slug='body-exterior')),
+('Crash bar','crash-bar',(select id from part_categories where slug='body-exterior')),
+('Seat','seat',(select id from part_categories where slug='interior')),
+('Dashboard','dashboard',(select id from part_categories where slug='interior')),
+('Trim','trim',(select id from part_categories where slug='interior')),
+('Door card','door-card',(select id from part_categories where slug='interior')),
+('Carpet','carpet',(select id from part_categories where slug='interior')),
+('Seat belt','seat-belt',(select id from part_categories where slug='interior')),
+('Air vent','air-vent',(select id from part_categories where slug='interior')),
+('Console','console',(select id from part_categories where slug='interior')),
+('Pedal','pedal',(select id from part_categories where slug='interior')),
+('Interior switch','interior-switch',(select id from part_categories where slug='interior')),
+('Fuel pump','fuel-pump',(select id from part_categories where slug='fuel-exhaust')),
+('Injector','injector',(select id from part_categories where slug='fuel-exhaust')),
+('Fuel rail','fuel-rail',(select id from part_categories where slug='fuel-exhaust')),
+('Fuel tank','fuel-tank',(select id from part_categories where slug='fuel-exhaust')),
+('Fuel filter','fuel-filter',(select id from part_categories where slug='fuel-exhaust')),
+('Throttle body','throttle-body',(select id from part_categories where slug='fuel-exhaust')),
+('Exhaust manifold','exhaust-manifold',(select id from part_categories where slug='fuel-exhaust')),
+('Catalytic converter','catalytic-converter',(select id from part_categories where slug='fuel-exhaust')),
+('Muffler','muffler',(select id from part_categories where slug='fuel-exhaust')),
+('Rim','rim',(select id from part_categories where slug='wheels-tyres')),
+('Wheel cover','wheel-cover',(select id from part_categories where slug='wheels-tyres')),
+('Tyre','tyre',(select id from part_categories where slug='wheels-tyres')),
+('Lug nut','lug-nut',(select id from part_categories where slug='wheels-tyres')),
+('TPMS sensor','tpms-sensor',(select id from part_categories where slug='wheels-tyres')),
+('Oil filter','oil-filter',(select id from part_categories where slug='service-consumables')),
+('Air filter','air-filter',(select id from part_categories where slug='service-consumables')),
+('Cabin filter','cabin-filter',(select id from part_categories where slug='service-consumables')),
+('Fluid','fluid',(select id from part_categories where slug='service-consumables')),
+('Wiper blade','wiper-blade',(select id from part_categories where slug='service-consumables')),
+('Bulb','bulb',(select id from part_categories where slug='service-consumables')),
+('Fuse','fuse',(select id from part_categories where slug='service-consumables')),
+('Floor mat','floor-mat',(select id from part_categories where slug='accessories')),
+('Roof rack','roof-rack',(select id from part_categories where slug='accessories')),
+('Mud flap','mud-flap',(select id from part_categories where slug='accessories')),
+('Alarm','alarm',(select id from part_categories where slug='accessories')),
+('Parking sensor','parking-sensor',(select id from part_categories where slug='accessories'))
+on conflict do nothing;
+
+update parts set aliases='{"charging unit"}' where canonical_name='Alternator';
+update parts set aliases='{"starter","starting motor"}' where canonical_name='Starter motor';
+update parts set aliases='{"ECM","PCM","computer box"}' where canonical_name='ECU / Engine control module';
+update parts set aliases='{"ABS module","ABS computer"}' where canonical_name='ABS control module';
+update parts set aliases='{"O2 sensor","lambda sensor"}' where canonical_name='Oxygen sensor';
+update parts set aliases='{"shock","damper"}' where canonical_name='Shock absorber';
+update parts set aliases='{"wishbone","lower arm"}' where canonical_name='Control arm';
+update parts set aliases='{"brake pads"}' where canonical_name='Brake pad set';
+update parts set aliases='{"cooling radiator"}' where canonical_name='Radiator';
+update parts set aliases='{"headlight","front lamp"}' where canonical_name='Headlamp';
+update parts set aliases='{"front bumper","rear bumper"}' where canonical_name='Bumper';
+update parts set aliases='{"wing mirror","door mirror"}' where canonical_name='Side mirror';
+update parts set aliases='{"front door","rear door"}' where canonical_name='Door';
+update parts set aliases='{"motor mount"}' where canonical_name='Engine mount';
+update parts set aliases='{"transmission","gear box"}' where canonical_name='Gearbox / transmission';
+update parts set aliases='{"fuel sender","pump assembly"}' where canonical_name='Fuel pump';
+update parts set aliases='{"aircon compressor"}' where canonical_name='AC compressor';
+update parts set aliases='{"windshield","front glass"}' where canonical_name='Windscreen';
+
+-- Placeholder plan: admin sets real fees in the console. Price/limits here are NOT business decisions.
+insert into subscription_plans(name,price_ghs,billing_period_days,listing_limit,grace_days,plan_features)
+select 'Starter',0.01,30,25,7,'{"note":"placeholder - set real price in admin"}'
+where not exists (select 1 from subscription_plans);
+
+insert into app_settings(key,value) values
+ ('listing_expiry_days','{"used":60,"new":180}'),
+ ('expired_listing_policy','{"mode":"hide"}'),
+ ('contact_reveal_limit_per_hour','{"anon":10,"user":30}'),
+ ('allow_publish_while_verification_pending','{"enabled":true}')
+on conflict do nothing;
