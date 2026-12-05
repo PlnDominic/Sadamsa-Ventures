@@ -61,12 +61,7 @@ export default async function Home() {
       <aside className="sidebar">
         <SideCategories categories={categories} />
 
-        <div className="deal">
-          <div className="l1">Can&apos;t find the part?</div><div className="l2">REQUEST IT</div>
-          <hr /><em>Dealers reply with price &amp; availability</em>
-          <div className="steps"><div><b>1</b><small>request</small></div><div><b>2</b><small>offers</small></div><div><b>3</b><small>compare</small></div><div><b>4</b><small>contact</small></div></div>
-          <a className="link-u" href="/request">Request a part</a>
-        </div>
+        <a className="side-banner" href="/request" aria-label="Can't find your part? Request it and compare dealer offers"><img src="/parts/request-banner.webp" alt="Sadamsa Parts: can't find your part? Request it. Compare dealer offers." width={2000} height={784} loading="lazy" /></a>
 
         <div className="widget">
           <div className="widget-title">Latest</div>

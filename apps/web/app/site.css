@@ -304,3 +304,4 @@ a.stat { display: block; } a.stat:hover { box-shadow: var(--shadow); }
 
 /* shorter hero on desktop: trim the banner's empty top/bottom margin (all text and the button stay visible) */
 @media (min-width: 761px) { .hero-banner a { aspect-ratio: 2000 / 660; } .hero-banner img { height: 100%; object-fit: cover; object-position: 50% 25%; } }
+.side-banner { display: block; border-radius: 4px; overflow: hidden; background: #050807; } .side-banner img { display: block; width: 100%; height: auto; }
